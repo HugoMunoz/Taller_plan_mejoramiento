@@ -12,18 +12,17 @@ class CategoriaSeeder extends Seeder
      */
     public function run(): void
     {
-        $categorias = [
-            ['codigo' => 'CAT-001', 'descripcion' => 'Hotel económico', 'iva' => 12.00],
-            ['codigo' => 'CAT-002', 'descripcion' => 'Hotel estándar', 'iva' => 12.00],
-            ['codigo' => 'CAT-003', 'descripcion' => 'Hotel de lujo', 'iva' => 19.00],
-            ['codigo' => 'CAT-004', 'descripcion' => 'Hotel boutique', 'iva' => 19.00],
-        ];
+        $categories = \App\Models\Categoria::factory(50)->make()->map(function ($cat) {
+            return [
+                'codigo' => $cat->codigo,
+                'descripcion' => $cat->descripcion,
+                'iva' => $cat->iva,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        })->toArray();
 
-        foreach ($categorias as $categoria) {
-            Categoria::firstOrCreate(
-                ['codigo' => $categoria['codigo']],
-                $categoria
-            );
-        }
+        // Use upsert to avoid duplicate-key errors when seeding multiple times
+        \App\Models\Categoria::upsert($categories, ['codigo'], ['descripcion', 'iva', 'updated_at']);
     }
 }

@@ -25,7 +25,10 @@ class HotelFactory extends Factory
             'direccion' => fake()->address(),
             'telefono' => fake()->phoneNumber(),
             'año' => fake()->numberBetween(1995, 2025),
-            'categoria_id' => Categoria::factory(),
+            'categoria_id' => function () {
+                $categoria = Categoria::inRandomOrder()->first();
+                return $categoria ? $categoria->id : Categoria::factory();
+            },
         ];
     }
 }

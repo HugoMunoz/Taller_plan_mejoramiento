@@ -5,10 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use function request;
+use function collect;
 
 class Habitacion extends Model
 {
     use HasFactory;
+    
+    protected $table = 'habitaciones';
 
     protected array $allowIncluded = ['hotel', 'agencias', 'particulares'];
     protected array $allowFilter = ['codigo', 'tipo'];

@@ -10,6 +10,8 @@ class Hotel extends Model
 {
     use HasFactory;
 
+    protected $table = 'hoteles';
+
     protected array $allowIncluded = ['categoria', 'habitaciones'];
     protected array $allowFilter = ['nombre', 'direccion', 'telefono', 'año'];
     protected array $allowSort = ['nombre', 'categoria_id', 'año'];
@@ -28,13 +30,13 @@ class Hotel extends Model
 
     public function scopeIncluded(Builder $query)
     {
-        if (empty($this->allowIncluded) || empty(request('included'))) {
+        if (empty($this->allowIncluded) || empty(\request('included'))) {
             return $query;
         }
 
-        $relations = explode(',', request('included'));
+        $relations = explode(',', \request('included'));
 
-        $allowIncluded = collect($this->allowIncluded);
+        $allowIncluded = \collect($this->allowIncluded);
 
         foreach ($relations as $key => $relationship) {
             if (!$allowIncluded->contains($relationship)) {
@@ -47,13 +49,13 @@ class Hotel extends Model
 
     public function scopeFilter(Builder $query)
     {
-        if (empty($this->allowFilter) || empty(request('filter'))) {
+        if (empty($this->allowFilter) || empty(\request('filter'))) {
             return $query;
         }
 
-        $filters = request('filter');
+        $filters = \request('filter');
 
-        $allowFilter = collect($this->allowFilter);
+        $allowFilter = \collect($this->allowFilter);
 
         foreach ($filters as $filter => $value) {
             if ($allowFilter->contains($filter)) {
@@ -66,12 +68,12 @@ class Hotel extends Model
 
     public function scopeSort(Builder $query)
     {
-        if (empty($this->allowSort) || empty(request('sort'))) {
+        if (empty($this->allowSort) || empty(\request('sort'))) {
             return $query;
         }
 
-        $sortFields = explode(',', request('sort'));
-        $allowSort = collect($this->allowSort);
+        $sortFields = explode(',', \request('sort'));
+        $allowSort = \collect($this->allowSort);
 
         foreach ($sortFields as $sortField) {
             $direction = 'asc';
@@ -90,8 +92,8 @@ class Hotel extends Model
 
     public function scopeGetOrPaginate(Builder $query)
     {
-        if (request('perPage')) {
-            $perPage = intval(request('perPage'));
+        if (\request('perPage')) {
+            $perPage = intval(\request('perPage'));
 
             if ($perPage) {
                 return $query->paginate($perPage);
