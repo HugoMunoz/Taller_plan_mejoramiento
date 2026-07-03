@@ -12,17 +12,6 @@ class CategoriaSeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = \App\Models\Categoria::factory(50)->make()->map(function ($cat) {
-            return [
-                'codigo' => $cat->codigo,
-                'descripcion' => $cat->descripcion,
-                'iva' => $cat->iva,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        })->toArray();
-
-        // Use upsert to avoid duplicate-key errors when seeding multiple times
-        \App\Models\Categoria::upsert($categories, ['codigo'], ['descripcion', 'iva', 'updated_at']);
+        \App\Models\Categoria::factory(50)->create();
     }
 }

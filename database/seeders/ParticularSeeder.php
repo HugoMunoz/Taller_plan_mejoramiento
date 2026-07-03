@@ -12,17 +12,6 @@ class ParticularSeeder extends Seeder
      */
     public function run(): void
     {
-        $particulares = \App\Models\Particular::factory(50)->make()->map(function ($p) {
-            return [
-                'codigo' => $p->codigo,
-                'nombre' => $p->nombre,
-                'direccion' => $p->direccion,
-                'telefono' => $p->telefono,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        })->toArray();
-
-        \App\Models\Particular::upsert($particulares, ['codigo'], ['nombre', 'direccion', 'telefono', 'updated_at']);
+        \App\Models\Particular::factory(50)->create();
     }
 }
