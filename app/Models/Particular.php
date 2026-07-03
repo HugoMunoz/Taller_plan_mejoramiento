@@ -12,6 +12,8 @@ class Particular extends Model
 
     protected $table = 'particulares';
 
+    protected $table = 'particulares';
+
     protected array $allowIncluded = ['habitaciones'];
     protected array $allowFilter = ['id', 'codigo', 'nombre', 'direccion', 'telefono'];
     protected array $allowSort = ['id', 'codigo', 'nombre', 'direccion', 'telefono'];

@@ -23,7 +23,10 @@ class HabitacionFactory extends Factory
         return [
             'codigo' => strtoupper(fake()->unique()->bothify('HAB-###')),
             'tipo' => fake()->randomElement(['Individual', 'Doble', 'Suite', 'Familiar', 'Junior Suite']),
-            'hotel_id' => Hotel::factory(),
+            'hotel_id' => function () {
+                $hotel = Hotel::inRandomOrder()->first();
+                return $hotel ? $hotel->id : Hotel::factory();
+            },
         ];
     }
 }
